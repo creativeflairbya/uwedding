@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #05060d;
+  --ink-2: #0a1024;
+  --ink-3: #0d1430;
+  --gold: #d8b46a;
+  --gold-bright: #f4e2a6;
+  --gold-deep: #b88a3c;
+  --cream: #ece4d2;
+  --muted: #b9b2a2;
+  --font-names: "Tangerine", cursive;
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-body: "EB Garamond", serif;
+  --font-cap: "Cinzel", serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ---------- type helpers ---------- */
+.names {
+  font-family: var(--font-names);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+}
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.serif {
+  font-family: var(--font-serif);
+}
+.cap {
+  font-family: var(--font-cap);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.46em;
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.gold-text {
+  background: linear-gradient(
+    100deg,
+    #b88a3c 0%,
+    #f6e6b0 22%,
+    #d8b46a 42%,
+    #fff4d2 52%,
+    #d8b46a 64%,
+    #f6e6b0 82%,
+    #b88a3c 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(216, 180, 106, 0.35));
+  animation: shimmer 6s linear infinite;
+}
+
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 180, 106, 0.15) 18%,
+    rgba(216, 180, 106, 0.9) 50%,
+    rgba(216, 180, 106, 0.15) 82%,
+    transparent
+  );
+}
+
+/* ---------- scroll reveal (variant choreography) ---------- */
+.reveal {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1), filter 1s ease;
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+.reveal-up {
+  transform: translateY(46px);
+  filter: blur(6px);
+}
+.reveal-down {
+  transform: translateY(-46px);
+  filter: blur(6px);
+}
+.reveal-left {
+  transform: translateX(-56px) rotate(-1.5deg);
+  filter: blur(5px);
+}
+.reveal-right {
+  transform: translateX(56px) rotate(1.5deg);
+  filter: blur(5px);
+}
+.reveal-zoom {
+  transform: scale(0.82);
+  filter: blur(8px);
+}
+.reveal-flip {
+  transform: perspective(900px) rotateX(22deg) translateY(24px);
+  filter: blur(3px);
+}
+.reveal-fade {
+  filter: blur(12px);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes shimmer {
+  to {
+    background-position: -220% center;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 2px rgba(244, 226, 166, 0.65),
+      0 0 22px 6px rgba(216, 180, 106, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(255, 244, 210, 0.95),
+      0 0 38px 12px rgba(216, 180, 106, 0.6);
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes driftAlt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+}
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    letter-spacing: 0.42em;
+  }
+  50% {
+    opacity: 1;
+    letter-spacing: 0.5em;
+  }
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes motifFloat {
+  0% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-26px) rotate(calc(var(--rot, 0deg) + 8deg));
+  }
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+}
+@keyframes motifSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes borderShimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(40px) rotate(320deg);
+    opacity: 0;
+  }
+}
+@keyframes mehndiSway {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(2px);
+  }
+}
+@keyframes mehndiConfetti {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(0.85);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translateY(-16px) rotate(150deg) scale(1.12);
+    opacity: 0.78;
+  }
+}
+@keyframes mehndiMandala {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mehndiHalo {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.42;
+    box-shadow: 0 0 10px rgba(244, 184, 55, 0.18);
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+    box-shadow: 0 0 30px rgba(244, 184, 55, 0.35),
+      0 0 55px rgba(220, 63, 114, 0.16);
+  }
+}
+@keyframes hennaBloom {
+  0%,
+  100% {
+    transform: scale(0.92) rotate(-4deg);
+    transform-origin: 40px 61px;
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08) rotate(5deg);
+    transform-origin: 40px 61px;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(220, 63, 114, 0.7));
+  }
+}
+@keyframes hennaConeDraw {
+  0%,
+  100% {
+    transform: translate(-2px, 1px) rotate(8deg);
+  }
+  25% {
+    transform: translate(-4px, 3px) rotate(1deg);
+  }
+  55% {
+    transform: translate(-5px, 5px) rotate(5deg);
+  }
+  78% {
+    transform: translate(-2px, 3px) rotate(11deg);
+  }
+}
+
+.event-name-line {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(2.1rem, 10vw, 4.25rem);
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0.14em 0.08em 0.2em;
+  overflow: visible;
+}
+
+.safe-title {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  display: block;
+  line-height: 1.28;
+  padding: 0.12em 0.2em 0.2em;
+  overflow: visible;
+}
+
+.full-name-line {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  display: block;
+  width: 100%;
+  font-size: clamp(1.5rem, 6vw, 3.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0.16em 0 0.22em;
+  overflow: visible;
+}
+
+.anim-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+.anim-drift-alt {
+  animation: driftAlt 22s ease-in-out infinite;
+}
+.anim-float {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* ---------- gate (lightweight) ---------- */
+.gate-stage {
+  perspective: 1600px;
+}
+.gate-doors {
+  transform-style: preserve-3d;
+}
+.door {
+  transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.door-left {
+  transform-origin: left center;
+}
+.door-right {
+  transform-origin: right center;
+}
+.gate-open .door-left {
+  transform: rotateY(-104deg);
+}
+.gate-open .door-right {
+  transform: rotateY(104deg);
+}
+.gate-arch {
+  border-top-left-radius: 50% 36%;
+  border-top-right-radius: 50% 36%;
+}
+
+/* ---------- form ---------- */
+.inv-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(216, 180, 106, 0.4);
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+.inv-input::placeholder {
+  color: rgba(185, 178, 162, 0.6);
+  font-style: italic;
+}
+.inv-input:focus {
+  border-color: rgba(244, 226, 166, 0.95);
+  background: rgba(216, 180, 106, 0.06);
+  box-shadow: 0 0 0 1px rgba(244, 226, 166, 0.3),
+    0 0 22px rgba(216, 180, 106, 0.18);
+}
+textarea.inv-input {
+  resize: none;
+  min-height: 84px;
+}
+
+.gold-btn {
+  position: relative;
+  background: linear-gradient(100deg, #b88a3c, #f4e2a6 45%, #d8b46a 60%, #f6e6b0);
+  background-size: 200% auto;
+  color: #2a1c06;
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-weight: 600;
+  transition: background-position 0.6s ease, box-shadow 0.4s ease,
+    transform 0.2s ease;
+  box-shadow: 0 8px 30px rgba(216, 180, 106, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.gold-btn:hover {
+  background-position: right center;
+  box-shadow: 0 10px 40px rgba(244, 226, 166, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.gold-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05060d;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#b88a3c, #5c4419);
+  border-radius: 8px;
+}
+
+.scratch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .gold-text {
+    animation: none;
+  }
+}
